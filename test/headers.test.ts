@@ -23,8 +23,11 @@ describe('gradeHeaders', () => {
     expect(verdict(strong, 'hsts', false)).toBe('fail');
   });
 
-  it('warns on a short HSTS max-age', () => {
-    expect(verdict({ ...strong, 'strict-transport-security': 'max-age=3600' }, 'hsts')).toBe('warn');
+  it('warns on a short HSTS max-age and says how short', () => {
+    const g = gradeHeaders({ ...strong, 'strict-transport-security': 'max-age=3600' }, true);
+    const hsts = g.checks.find((c) => c.key === 'hsts')!;
+    expect(hsts.verdict).toBe('warn');
+    expect(hsts.note).toMatch(/^max-age is 1 hour;/);
   });
 
   it("warns on a CSP that allows inline scripts, unless it uses nonces", () => {

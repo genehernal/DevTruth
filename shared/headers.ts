@@ -2,6 +2,12 @@ import type { HeaderCheck, HeaderGrade } from './types.js';
 
 const HALF_YEAR = 15_552_000;
 
+function span(seconds: number): string {
+  if (seconds >= 86_400) return `${Math.round(seconds / 86_400)} days`;
+  if (seconds >= 3600) return `${Math.round(seconds / 3600)} hour${seconds >= 5400 ? 's' : ''}`;
+  return `${seconds} seconds`;
+}
+
 /** Grade the security headers of the final response. Each warning costs 10 points, each failure 25. */
 export function gradeHeaders(headers: Record<string, string>, https: boolean): HeaderGrade {
   const h = (k: string) => headers[k] ?? null;
@@ -15,7 +21,7 @@ export function gradeHeaders(headers: Record<string, string>, https: boolean): H
       : !hsts
         ? { key: 'hsts', label: 'Strict-Transport-Security', verdict: 'warn', value: null, note: 'Missing. Browsers may still try plain http first.' }
         : maxAge < HALF_YEAR
-          ? { key: 'hsts', label: 'Strict-Transport-Security', verdict: 'warn', value: hsts, note: `max-age is ${Math.round(maxAge / 86400)} days; 180+ is the usual minimum.` }
+          ? { key: 'hsts', label: 'Strict-Transport-Security', verdict: 'warn', value: hsts, note: `max-age is ${span(maxAge)}; 180 days or more is the usual minimum.` }
           : { key: 'hsts', label: 'Strict-Transport-Security', verdict: 'pass', value: hsts, note: `Browsers stick to https for ${Math.round(maxAge / 86400)} days.` },
   );
 
