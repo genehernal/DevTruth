@@ -154,11 +154,7 @@ export default function App() {
 
       <footer className="foot">
         <p>
-          DevTruth started after a client's Google Analytics went quiet for weeks. The tag was on the page the whole time; a cookie banner was
-          holding it back. This puts the checks I kept doing by hand on one page.
-        </p>
-        <p>
-          By <a href="https://ghgagajena.vercel.app/">Geneson Gagajena</a>. <a href={SOURCE}>Source on GitHub</a>.
+          <a href="https://ghgagajena.vercel.app/">Made by Gene</a>
         </p>
       </footer>
     </div>

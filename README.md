@@ -2,7 +2,7 @@
 
 Paste a domain, get one page that says what the site is actually serving: DNS, the certificate, every redirect, security headers, tracking tags, the platform it runs on, and its mail records.
 
-**Live:** _add the Vercel URL here_
+**Live:** https://dev-truth.vercel.app
 
 ## Why I built it
 
